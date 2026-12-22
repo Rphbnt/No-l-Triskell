@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a26">
+  <meta name="description" content="Un petit jeu de Noël à partager en famille.">
+  <title>Le sprint de Noël — Joyeux Noël !</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <main class="page">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Le sprint de Noël, accueil">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>NOTRE NOËL <span class="brand-year">2026</span></span>
+      </a>
+      <span class="header-note"><span class="live-dot"></span> Un jeu à partager en famille</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> Un petit défi pour les fêtes <span aria-hidden="true">✦</span></p>
+      <h1 id="page-title">Le sprint <em>de Noël</em></h1>
+      <p class="intro-copy">Papa, Maman, les frérots… et Triskell !<br class="desktop-break"> Qui ira le plus loin dans la neige ?</p>
+    </section>
+
+    <section class="game-card" aria-label="Jeu du sprint de Noël">
+      <div class="game-topbar">
+        <div class="game-label"><span class="game-label-icon" aria-hidden="true">❄</span> LA GRANDE COURSE</div>
+        <div class="scores" aria-live="polite">
+          <div class="score-box"><span class="score-caption">SCORE</span><strong id="score">00000</strong></div>
+          <span class="score-divider" aria-hidden="true"></span>
+          <div class="score-box"><span class="score-caption">RECORD</span><strong id="best">00000</strong></div>
+        </div>
+      </div>
+
+      <div class="game-scene">
+        <canvas id="game" width="900" height="320" aria-label="Le lévrier court dans la neige. Appuyez sur Espace ou touchez le bouton Sauter pour éviter les obstacles.">
+          Votre navigateur ne prend pas en charge les jeux sur canvas.
+        </canvas>
+        <img id="dog-image" class="dog-source" src="chien-levrier.avif" alt="Lévrier dessin animé" fetchpriority="high">
+        <div class="game-overlay" id="overlay">
+          <div class="overlay-card">
+            <span class="overlay-sparkle" aria-hidden="true">✧</span>
+            <p class="overlay-kicker" id="overlay-kicker">À vos marques…</p>
+            <h2 id="overlay-title">Prêt à courir ?</h2>
+            <p id="overlay-copy">Saute par-dessus les cadeaux et les sapins pour battre le record de la famille.</p>
+            <button class="start-button" id="start-button" type="button">Lancer la course <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="game-hint" id="game-hint"><span class="keycap">ESPACE / ↑</span> sauter · <span class="keycap">↓</span> se baisser</div>
+      </div>
+
+      <div class="game-controls">
+        <p><span class="control-icon" aria-hidden="true">↗</span> Saute pour éviter les obstacles et cours le plus loin possible.</p>
+        <div class="touch-controls" aria-label="Commandes tactiles">
+          <button class="touch-button" id="jump-button" type="button" aria-label="Sauter">Sauter <span aria-hidden="true">↑</span></button>
+          <button class="touch-button duck-button" id="duck-button" type="button" aria-label="Se baisser">Se baisser <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Fait avec <span class="heart" aria-label="amour">♥</span> pour tout le monde</span>
+      <span class="footer-divider" aria-hidden="true">✳</span>
+      <span>Joyeux Noël !</span>
+    </footer>
+  </main>
+</body>
+</html>
