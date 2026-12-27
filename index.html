@@ -43,12 +43,32 @@
         <img id="dog-image" class="dog-source" src="chien-levrier.avif" alt="Lévrier dessin animé" fetchpriority="high">
         <div class="game-overlay" id="overlay">
           <div class="overlay-card">
-            <span class="overlay-sparkle" aria-hidden="true">✧</span>
-            <p class="overlay-kicker" id="overlay-kicker">À vos marques…</p>
-            <h2 id="overlay-title">Prêt à courir ?</h2>
-            <p id="overlay-copy">Saute par-dessus les cadeaux et les sapins pour battre le record de la famille.</p>
+            <div id="result-content">
+              <span class="overlay-sparkle" aria-hidden="true">✧</span>
+              <p class="overlay-kicker" id="overlay-kicker">À vos marques…</p>
+              <h2 id="overlay-title">Prêt à courir ?</h2>
+              <p id="overlay-copy">Saute par-dessus les cadeaux et les sapins pour battre le record de la famille.</p>
+            </div>
+            <div class="victory-content" id="victory-content" hidden>
+              <span class="victory-orbit" aria-hidden="true">✦</span>
+              <p class="victory-kicker">La mission est accomplie</p>
+              <div class="victory-medallion" aria-label="Score de 2500">
+                <span class="victory-star" aria-hidden="true">✦</span>
+                <strong>2500</strong>
+                <span class="victory-points">POINTS</span>
+              </div>
+              <h2>Noël est sauvé !</h2>
+              <p class="victory-copy">Triskell a traversé la tempête et livré tous les cadeaux. Cette fois, tu as gagné !!!!</p>
+              <div class="victory-dog-wrap">
+                <span class="victory-spark victory-spark-left" aria-hidden="true">✧</span>
+                <img class="victory-dog" src="chien-levrier.avif" alt="" aria-hidden="true">
+                <span class="victory-spark victory-spark-right" aria-hidden="true">✦</span>
+              </div>
+              <p class="victory-signoff">Joyeux Noël tout le monde <span aria-hidden="true">♥</span></p>
+            </div>
             <button class="start-button" id="start-button" type="button">Lancer la course <span aria-hidden="true">→</span></button>
           </div>
+          <div class="victory-confetti" id="victory-confetti" aria-hidden="true"></div>
         </div>
         <div class="game-hint" id="game-hint"><span class="keycap">ESPACE / ↑</span> sauter · <span class="keycap">↓</span> se baisser</div>
       </div>
