@@ -5,15 +5,20 @@
   const scoreElement = document.querySelector("#score");
   const bestElement = document.querySelector("#best");
   const overlay = document.querySelector("#overlay");
+  const gameScene = document.querySelector(".game-scene");
   const overlayKicker = document.querySelector("#overlay-kicker");
   const overlayTitle = document.querySelector("#overlay-title");
   const overlayCopy = document.querySelector("#overlay-copy");
+  const resultContent = document.querySelector("#result-content");
+  const victoryContent = document.querySelector("#victory-content");
+  const victoryConfetti = document.querySelector("#victory-confetti");
   const startButton = document.querySelector("#start-button");
   const hint = document.querySelector("#game-hint");
 
   const width = canvas.width;
   const height = canvas.height;
   const groundY = 255;
+  const finishScore = 2500;
   const dog = { x: 118, y: groundY - 66, width: 92, height: 66, velocityY: 0, ducking: false };
   const snowflakes = Array.from({ length: 44 }, (_, index) => ({
     x: (index * 197 + 31) % width,
@@ -31,6 +36,7 @@
   let state = "ready";
   let previousTime = 0;
   let animationId = 0;
+  let confettiTimer = 0;
   let lastScoreUpdate = -1;
 
   function readBest() {
@@ -210,6 +216,10 @@
   function finishGame() {
     state = "over";
     cancelAnimationFrame(animationId);
+    overlay.classList.remove("is-victory");
+    resultContent.hidden = false;
+    victoryContent.hidden = true;
+    victoryConfetti.replaceChildren();
     const finalScore = Math.floor(score);
     const isNewRecord = finalScore > best;
     if (isNewRecord) setBest(finalScore);
@@ -223,13 +233,57 @@
     hint.classList.remove("is-hidden");
   }
 
+  function celebrateVictory() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#f1d39a", "#fff8e9", "#d77869", "#a9c99c", "#c5e0dc"];
+    for (let index = 0; index < 56; index++) {
+      const piece = document.createElement("span");
+      const isStar = index % 7 === 0;
+      piece.className = isStar ? "victory-confetti-piece is-star" : "victory-confetti-piece";
+      if (isStar) piece.textContent = "✦";
+      piece.style.setProperty("--x", `${Math.random() * 100}%`);
+      piece.style.setProperty("--size", `${5 + Math.random() * 7}px`);
+      piece.style.setProperty("--color", colors[Math.floor(Math.random() * colors.length)]);
+      piece.style.setProperty("--delay", `${Math.random() * 1.8}s`);
+      piece.style.setProperty("--duration", `${3.8 + Math.random() * 2.4}s`);
+      piece.style.setProperty("--drift", `${Math.random() * 180 - 90}px`);
+      piece.style.setProperty("--spin", `${Math.random() * 1000 - 500}deg`);
+      victoryConfetti.append(piece);
+    }
+
+    window.clearTimeout(confettiTimer);
+    confettiTimer = window.setTimeout(() => victoryConfetti.replaceChildren(), 7000);
+  }
+
+  function finishVictory() {
+    state = "victory";
+    score = finishScore;
+    cancelAnimationFrame(animationId);
+    if (score > best) setBest(score);
+    updateScores();
+    resultContent.hidden = true;
+    victoryContent.hidden = false;
+    document.body.append(overlay);
+    overlay.classList.remove("is-hidden");
+    overlay.classList.add("is-victory");
+    startButton.innerHTML = 'Rejouer en famille <span aria-hidden="true">↻</span>';
+    hint.classList.add("is-hidden");
+    celebrateVictory();
+  }
+
   function frame(time) {
     const delta = Math.min((time - previousTime) / 1000, .04);
     previousTime = time;
     if (state === "running") {
       elapsed += delta;
-      score += delta * 10;
+      score = Math.min(finishScore, score + delta * 10);
       speed = Math.min(570, 280 + score * .42);
+      if (score >= finishScore) {
+        finishVictory();
+        render(delta);
+        return;
+      }
       spawnTimer -= delta;
       if (spawnTimer <= 0) spawnObstacle();
       dog.velocityY += 1750 * delta;
@@ -254,6 +308,12 @@
 
   function startGame() {
     if (state === "running") return;
+    gameScene.append(overlay);
+    window.clearTimeout(confettiTimer);
+    victoryConfetti.replaceChildren();
+    overlay.classList.remove("is-victory");
+    resultContent.hidden = false;
+    victoryContent.hidden = true;
     score = 0;
     speed = 280;
     elapsed = 0;
